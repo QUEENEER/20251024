@@ -1,0 +1,58 @@
+#include <bits/stdc++.h>
+using namespace std;
+#define int long long
+int count_ones(int x){
+	int cnt=0;
+	while(x){
+		cnt+=x&1;
+		x>>=1; 
+	}
+	return cnt;
+}
+
+int cal(int x){
+	int res=0;
+	while(x){
+		x>>=1;
+		res++;
+	}
+	return res;
+}
+void solve(){
+	int n,q;
+	cin>>n>>q;
+	vector<int>a(n+1);
+	for(int i=1;i<=n;i++){
+		cin>>a[i];
+	}
+	vector<int>num1(n+1,0);
+	vector<int>num2(n+1,0);
+	for(int i=1;i<=n;i++){
+		int num3=cal(a[i])-1;
+		num1[i]=num3;
+		int check=__builtin_popcount(a[i]);
+		if(check==2&&(a[i]&1)){
+			num2[i]++;
+		}
+		else{
+			if(check>=2){
+				num1[i]++;
+			}
+		}
+		num1[i]+=num1[i-1];
+		num2[i]+=num2[i-1];
+	}
+	while(q--){
+		int l,r;
+		cin>>l>>r;
+		cout<<num1[r]-num1[l-1]+(num2[r]-num2[l-1])/2<<'\n';
+	}
+}
+signed main()
+{
+	int t;
+	cin>>t;
+	while(t--){
+		solve();
+	}
+}
